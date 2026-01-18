@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Vente événementielle cuisine</title>
+
+<style>
+:root{
+  --bg:#0b0a0a;
+  --panel:#151010;
+  --panel2:#1e1515;
+  --text:#fff7ed;
+  --muted:#f3d7c3;
+  --accent:#ff6a00;
+  --accent2:#ff2d55;
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:260px;
+  background:var(--panel);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.profile{
+  text-align:center;
+}
+.profile img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--accent);
+}
+.profile h2{
+  margin:12px 0 4px;
+}
+.profile p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.nav a{
+  padding:10px 14px;
+  border-radius:12px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:600;
+}
+.nav a:hover{
+  background:rgba(255,106,0,.2);
+}
+
+/* ===== BOUTONS SOCIAUX ===== */
+.social{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.social a{
+  text-decoration:none;
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  font-weight:700;
+  color:#fff;
+}
+.whatsapp{
+  background:#25D366;
+}
+.facebook{
+  background:#1877F2;
+}
+
+/* ===== CONTENU ===== */
+.main{
+  margin-left:260px;
+  padding:30px;
+}
+
+.section{
+  background:var(--panel2);
+  padding:24px;
+  border-radius:var(--radius);
+  margin-bottom:24px;
+}
+
+h1,h2{margin-top:0}
+
+/* ===== VIDEOS ===== */
+.videos{
+  display:grid;
+  gap:20px;
+}
+@media(min-width:900px){
+  .videos{grid-template-columns:1fr 1fr}
+}
+.video-card{
+  background:var(--panel);
+  padding:16px;
+  border-radius:var(--radius);
+}
+.video{
+  position:relative;
+  padding-top:56.25%;
+  border-radius:12px;
+  overflow:hidden;
+  background:#000;
+}
+.video iframe,
+.video video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+/* ===== MOBILE ===== */
+.menu-btn{
+  display:none;
+  position:fixed;
+  top:16px;
+  left:16px;
+  z-index:999;
+  background:var(--accent);
+  border:none;
+  color:#000;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+}
+@media(max-width:900px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.3s;
+  }
+  .sidebar.open{
+    transform:translateX(0);
+  }
+  .main{
+    margin-left:0;
+    padding-top:70px;
+  }
+  .menu-btn{
+    display:block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOUTON MENU MOBILE -->
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="profile">
+    <!-- 📸 PHOTO -->
+    <img src="unnamed.jpg" alt="Photo personnelle">
+    <h2>TON NOM</h2>
+    <p>Vente événementielle<br>Produits de cuisine</p>
+  </div>
+
+  <nav class="nav">
+    <a href="#apropos">À propos</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#experience">Expérience</a>
+    <a href="#realisations">Vidéos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ✅ BOUTONS WHATSAPP & FACEBOOK -->
+  <div class="social">
+    <!-- ⚠️ Remplace le numéro (format international sans + ni espaces) -->
+    <a class="whatsapp" href="https://wa.me/212662126501" target="_blank">
+      💬 WhatsApp
+    </a>
+
+    <!-- ⚠️ Remplace par ton lien Facebook -->
+    <a class="facebook" href="https://www.facebook.com/tonprofil" target="_blank">
+      📘 Facebook
+    </a>
+  </div>
+</aside>
+
+<!-- CONTENU -->
+<main class="main">
+
+  <section class="section" id="apropos">
+    <h1>Technico-commercial – Produits de cuisine</h1>
+    <p>
+      15 ans d’expérience chez <strong>Planet Kitchen</strong> dans la
+      vente événementielle : démonstrations culinaires,
+      conseil client et vente directe en foires et salons.
+    </p>
+  </section>
+
+  <section class="section" id="expertise">
+    <h2>Expertise</h2>
+    <ul>
+      <li>Démonstrations produits</li>
+      <li>Argumentaire & closing</li>
+      <li>Vente directe B2C</li>
+      <li>Gestion de stand</li>
+    </ul>
+  </section>
+
+  <section class="section" id="experience">
+    <h2>Expérience</h2>
+    <p>
+      <strong>Planet Kitchen</strong> – Technico-commercial événementiel<br>
+      <strong>15 ans</strong> d’expérience terrain.
+    </p>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section" id="realisations">
+    <h2>Vidéos de réalisations</h2>
+
+    <div class="videos">
+      <div class="video-card">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/TON_ID_YOUTUBE"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video">
+          <video controls>
+            <source src="videos/realisation1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT AVEC BOUTONS -->
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <p>Email : ......@gmail.com<br>Téléphone : +212 662126501</p>
+
+    <p>
+      <a class="whatsapp" href="https://wa.me/212662126501" target="_blank">💬 Me contacter sur WhatsApp</a><br><br>
+      <a class="facebook" href="https://www.facebook.com/zakariaelamine" target="_blank">📘 Voir mon Facebook</a>
+    </p>
+  </section>
+
+</main>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
